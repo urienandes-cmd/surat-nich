@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk My Star ⭐❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #fff);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 700px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #ff6b81;
+}
+
+.typing {
+  white-space: pre-line;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  min-height: 300px;
+}
+
+.heart {
+  text-align: center;
+  font-size: 30px;
+  animation: beat 1s infinite;
+}
+
+button {
+  background: #ff6b81;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.floating {
+  position: fixed;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Hii my staar! ⭐❤️</h1>
+
+<center>
+<button onclick="startAll()">Klik ini yaa 🤍</button>
+</center>
+
+<div class="typing" id="text"></div>
+
+<div class="heart">🤍</div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const message = `Hehe… aku nulis ini pelan-pelan sambil mikirin kamu dan semua kesalahan aku 🥺
+
+Aku mau minta maaf ya… aku tahu aku bikin kamu kecewa lagi. Aku nggak akan cari alasan, karena aku tahu yang kamu rasain itu valid… dan aku memang salah.
+
+Tapi satu hal yang pengen banget aku kamu tahu… aku nggak pernah ada niat buat bohong atau nyakitin kamu.
+
+Aku lagi belajar jadi lebih baik… dan aku harap kamu bisa lihat itu.
+
+Aku sayang kamu… tulus banget. Aku lihat kamu juga berubah… dan itu bikin aku makin yakin kalau kamu orang yang aku mau 🥹
+
+Aku serius… aku pengen nikah sama kamu. Tahun ini. Karena aku yakin 🤍
+
+Kalau kamu mau… kita konseling bareng ya.
+
+Kalau masih ada sedikit tempat buat aku… izinin aku buktiin semuanya 🥺
+
+Dan jujur… aku bahagia banget sama kamu.
+
+Btw… kamu bercanda kan soal cewek lain? Aku cemburu 🥺
+
+Dan ya… aku ini cantik, bisa masak, tulus, lagi OTW jadi solehah 😌
+
+Aku akan terus milih kamu.
+
+Saranghae n miss u 🥺🤍
+From ur mochi gemes 🍡❤️`;
+
+let i = 0;
+function typeEffect() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeEffect, 30);
+  }
+}
+
+function startAll() {
+  document.getElementById("music").play();
+  typeEffect();
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'floating';
+  heart.innerHTML = '💗';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
